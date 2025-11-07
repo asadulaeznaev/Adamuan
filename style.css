@@ -1,0 +1,102 @@
+/* --- ПЕРЕМЕННЫЕ ДЛЯ ДИНАМИЧЕСКОГО УПРАВЛЕНИЯ --- */
+    :root {
+      --dynamic-max-width: 650px;
+    }
+
+    /* --- БАЗОВЫЕ СТИЛИ И АТМОСФЕРА --- */
+    body {
+      margin: 0;
+      background-color: #0a0a0a;
+      color: #b3b3b3;
+      font-family: 'Roboto Mono', monospace;
+      overflow-x: hidden;
+    }
+
+    body.dead {
+      pointer-events: none;
+    }
+
+    #vignette {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      box-shadow: inset 0 0 25vw 8vw #000;
+      pointer-events: none; z-index: 100;
+      opacity: 0; transition: opacity 2s ease-in-out;
+    }
+
+    /* --- ПРЕЛОАДЕР --- */
+    #preloader {
+      position: fixed; inset: 0; background-color: #000;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      z-index: 200; transition: opacity 1.5s ease-out;
+    }
+    #preloader.hidden { opacity: 0; pointer-events: none; }
+    #preloader .cursor { font-size: 2rem; animation: glitch-strong 0.5s linear infinite, blink 1s step-end infinite; }
+    #preloader .status { margin-top: 1rem; font-size: 0.9rem; color: #666; }
+
+    /* --- АНИМАЦИИ И ЭФФЕКТЫ --- */
+    @keyframes blink {
+      from, to { color: transparent; }
+      50% { color: #b3b3b3; }
+    }
+
+    @keyframes glitch-subtle {
+      2%, 64% { transform: translate(1px, 0) skew(0deg); }
+      4%, 60% { transform: translate(-1px, 0) skew(0deg); }
+      62% { transform: translate(0, 0) skew(1deg); }
+    }
+
+    @keyframes glitch-strong {
+      2%, 64% { transform: translate(2px, 0) skew(0deg); text-shadow: -1px 0 #5a0f0f; }
+      4%, 60% { transform: translate(-2px, 0) skew(0deg); text-shadow: 1px 0 #002244; }
+      62% { transform: translate(0, 0) skew(5deg); }
+    }
+
+    @keyframes page-breath {
+      0% { transform: scale(1.000); }
+      50% { transform: scale(1.001); }
+      100% { transform: scale(1.000); }
+    }
+
+    .glitch-text {
+      animation: glitch-subtle 0.4s linear infinite;
+    }
+    .glitch-text:hover {
+      animation: glitch-strong 0.3s linear infinite; /* Усиление глитча при наведении */
+    }
+
+    /* --- КОНТЕНТНЫЕ БЛОКИ И ИНТЕРАКТИВНОСТЬ --- */
+    main {
+      transition: opacity 1.5s ease-in, filter 1s ease-out;
+      animation: page-breath 10s linear infinite; /* Эффект "дыхания" страницы */
+    }
+    main.scroll-lag {
+      filter: blur(0.5px) grayscale(50%); /* Эффект "вязкого" скролла */
+    }
+
+    .content-block {
+      max-width: var(--dynamic-max-width); /* Динамическая ширина для эффекта сжатия */
+      margin: 20rem auto; padding: 0 1.5rem;
+      font-size: 1.25rem; line-height: 1.8;
+      opacity: 0; transform: translateY(40px);
+      transition: opacity 1.5s ease-out, transform 1.5s ease-out, max-width 1s ease-out;
+    }
+    .content-block.visible { opacity: 1; transform: translateY(0); }
+
+    .highlight { font-weight: bold; color: #5a0f0f; }
+    .cursornone:hover { cursor: none; } /* Исчезающий курсор */
+    .unselectable { user-select: none; } /* Невыделяемый текст */
+
+    #restore-link {
+      text-decoration: underline;
+      cursor: pointer;
+      color: #888;
+    }
+    #restore-link:hover { color: #fff; }
+
+    #final-message {
+      height: 10rem; display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; font-weight: bold; color: #666;
+      opacity: 0; transition: opacity 2s ease-in;
+    }
+    #final-message.visible { opacity: 1; }
+    #final-message.final-stage { color: #5a0f0f; }
