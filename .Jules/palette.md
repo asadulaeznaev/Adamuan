@@ -1,0 +1,3 @@
+## 2024-07-24 - Cyrillic vs. Latin Character Encoding in Russian Text
+**Learning:** When working with Russian text in this repository, I discovered that my Playwright verification script was failing due to a subtle character encoding issue. I had inadvertently replaced a Cyrillic character in the expected text with a visually similar Latin character. This caused the text assertion to fail, even though the visual output appeared correct.
+**Action:** In the future, I must be extremely careful when editing or asserting Russian text. I will copy-paste directly from the source code whenever possible and double-check all Cyrillic characters to ensure they haven't been replaced by Latin lookalikes. This will prevent similar hard-to-debug verification failures.
