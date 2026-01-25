@@ -103,6 +103,7 @@
       color: #888;
     }
     #restore-link:hover { color: #fff; }
+    #restore-link:focus-visible { outline: 1px solid #fff; }
 
     #final-message {
       height: 10rem; display: flex; align-items: center; justify-content: center;
@@ -143,7 +144,7 @@
     </section>
 
     <section class="content-block">
-      А Адамов-старший... тот самый сосед, которого я видел без тени. Я видел, что он делал ночью. <span id="restore-block">Запись повреждена. <span id="restore-link">[НАЖМИТЕ, ЧТОБЫ ПОПЫТАТЬСЯ ВОССТАНОВИТЬ]</span></span>
+      А Адамов-старший... тот самый сосед, которого я видел без тени. Я видел, что он делал ночью. <span id="restore-block">Запись повреждена. <a id="restore-link" href="#" role="button">[НАЖМИТЕ, ЧТОБЫ ПОПЫТАТЬСЯ ВОССТАНОВИТЬ]</a></span>
     </section>
 
     <section class="content-block">
@@ -200,9 +201,22 @@
       }
 
       // МОДУЛЬ 1: Соучастие пользователя
-      restoreLink.addEventListener('click', () => {
+      const performRestore = (event) => {
+        event.preventDefault(); // Stop page jump from href="#"
         restoreBlock.innerHTML = `<span class="unselectable">Он не делал ничего. Он просто стоял там. Часами. И смотрел на окна заброшенного дома. Будто ждал приглашения.</span>`;
-      }, { once: true }); // Событие сработает только один раз
+        // Ensure this logic runs only once, regardless of event type
+        restoreLink.removeEventListener('click', performRestore);
+        restoreLink.removeEventListener('keydown', handleRestoreKeyDown);
+      };
+
+      const handleRestoreKeyDown = (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          performRestore(event);
+        }
+      };
+
+      restoreLink.addEventListener('click', performRestore);
+      restoreLink.addEventListener('keydown', handleRestoreKeyDown);
 
       // --- МОДУЛИ ДЕЗОРИЕНТАЦИИ (Observer) ---
       const observer = new IntersectionObserver((entries) => {
