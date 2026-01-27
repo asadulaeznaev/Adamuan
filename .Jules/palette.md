@@ -1,0 +1,3 @@
+## 2024-07-25 - Making Non-Interactive Elements Accessible as Buttons
+**Learning:** For accessibility, interactive elements must be implemented with semantically correct HTML tags (e.g., `<button>`, `<a>`). Using non-interactive tags like `<span>` with click handlers is an anti-pattern. When a `<span>` must be used, it's critical to add `role="button"` and `tabindex="0"` to make it accessible to keyboard and screen reader users. Additionally, a `keydown` event listener for 'Enter' and 'Space' keys is necessary, and a `:focus-visible` style should be provided for clear keyboard focus indication.
+**Action:** In the future, when encountering interactive `<span>` or `<div>` elements, I will apply this pattern to ensure they are fully accessible.
