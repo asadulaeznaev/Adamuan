@@ -98,11 +98,22 @@
     .unselectable { user-select: none; } /* Невыделяемый текст */
 
     #restore-link {
+      appearance: none;
+      background: none;
+      border: none;
+      padding: 0;
+      font: inherit;
       text-decoration: underline;
       cursor: pointer;
       color: #888;
+      transition: color 0.3s ease;
     }
     #restore-link:hover { color: #fff; }
+    #restore-link:focus-visible {
+      outline: 2px solid #5a0f0f;
+      outline-offset: 4px;
+      color: #fff;
+    }
 
     #final-message {
       height: 10rem; display: flex; align-items: center; justify-content: center;
@@ -118,7 +129,7 @@
   <div id="vignette"></div>
   <div id="preloader">
     <div class="cursor">█</div>
-    <p class="status">ВОССТАНОВЛЕНИЕ ЛОКАЛЬНОЙ ЗАПИСИ...</p>
+    <p class="status" aria-live="polite">ВОССТАНОВЛЕНИЕ ЛОКАЛЬНОЙ ЗАПИСИ...</p>
   </div>
 
   <main style="opacity: 0;">
@@ -143,7 +154,7 @@
     </section>
 
     <section class="content-block">
-      А Адамов-старший... тот самый сосед, которого я видел без тени. Я видел, что он делал ночью. <span id="restore-block">Запись повреждена. <span id="restore-link">[НАЖМИТЕ, ЧТОБЫ ПОПЫТАТЬСЯ ВОССТАНОВИТЬ]</span></span>
+      А Адамов-старший... тот самый сосед, которого я видел без тени. Я видел, что он делал ночью. <span id="restore-block">Запись повреждена. <button id="restore-link" type="button">[НАЖМИТЕ, ЧТОБЫ ПОПЫТАТЬСЯ ВОССТАНОВИТЬ]</button></span>
     </section>
 
     <section class="content-block">
